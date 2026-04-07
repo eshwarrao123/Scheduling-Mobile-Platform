@@ -20,10 +20,17 @@
         "foregroundImage": "./assets/adaptive-icon.png",
         "backgroundColor": "#ffffff"
       },
-      "edgeToEdgeEnabled": true
+      "edgeToEdgeEnabled": true,
+      "package": "com.eshwarrao123sorganization.schedulamobile"
     },
     "web": {
       "favicon": "./assets/favicon.png"
-    }
+    },
+    "extra": {
+      "eas": {
+        "projectId": "ae9b810d-240e-4dd0-aca5-297eff87cce2"
+      }
+    },
+    "owner": "eshwarrao123s-organization"
   }
 }
