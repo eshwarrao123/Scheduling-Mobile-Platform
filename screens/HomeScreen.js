@@ -33,7 +33,6 @@ function ProviderCard({ provider, onPress }) {
 function RecentAppointments({ appointments, onViewAll }) {
     return (
         <View style={styles.recentSection}>
-            {/* Section header */}
             <View style={styles.sectionHeader}>
                 <Text style={styles.sectionTitle}>My Appointments</Text>
                 {appointments.length > 0 && (
@@ -44,13 +43,11 @@ function RecentAppointments({ appointments, onViewAll }) {
             </View>
 
             {appointments.length === 0 ? (
-                // Empty state
                 <View style={styles.emptyState}>
                     <Text style={styles.emptyTitle}>No appointments yet</Text>
                     <Text style={styles.emptySubtitle}>Book a service to get started</Text>
                 </View>
             ) : (
-                // Up to 3 recent items
                 appointments.map((item) => (
                     <View key={item.id} style={styles.appointmentRow}>
                         <View style={styles.appointmentInfo}>
@@ -70,18 +67,16 @@ function RecentAppointments({ appointments, onViewAll }) {
 export default function HomeScreen({ navigation }) {
     const [recentAppointments, setRecentAppointments] = useState([]);
 
-    // Reload recent appointments every time the screen comes into focus
     useFocusEffect(
         useCallback(() => {
             async function load() {
                 const all = await getAppointments();
-                setRecentAppointments(all.slice(0, 3)); // show max 3
+                setRecentAppointments(all.slice(0, 3)); 
             }
             load();
         }, [])
     );
 
-    // Add Logout button to the navigation header
     useLayoutEffect(() => {
         navigation.setOptions({
             headerRight: () => (
@@ -114,13 +109,11 @@ export default function HomeScreen({ navigation }) {
                 contentContainerStyle={styles.list}
                 ListHeaderComponent={
                     <>
-                        {/* Recent appointments section (only shown if any exist) */}
                         <RecentAppointments
                             appointments={recentAppointments}
                             onViewAll={() => navigation.navigate('Appointment')}
                         />
 
-                        {/* Providers heading */}
                         <Text style={styles.heading}>Service Providers</Text>
                     </>
                 }
@@ -155,7 +148,6 @@ const styles = StyleSheet.create({
         fontWeight: '600',
     },
 
-    // Recent appointments section
     recentSection: {
         backgroundColor: '#fff',
         borderRadius: 10,
@@ -224,7 +216,6 @@ const styles = StyleSheet.create({
         color: '#444',
     },
 
-    // Providers list heading
     heading: {
         fontSize: 20,
         fontWeight: '700',
@@ -233,7 +224,6 @@ const styles = StyleSheet.create({
         paddingBottom: 12,
     },
 
-    // Provider card
     card: {
         flexDirection: 'row',
         backgroundColor: '#fff',
